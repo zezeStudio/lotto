@@ -1,14 +1,99 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로또 6/45 추첨기</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1c1c1c">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <header>
+            <h1>로또 6/45 추첨기</h1>
+        </header>
+
+        <main class="simulation-on-top">
+            <div id="stats-display" class="stats-container">
+                <!-- 당첨 통계가 여기에 표시됩니다. -->
+            </div>
+            <div id="results" class="results-container">
+                <!-- 추첨된 로또 번호가 여기에 표시됩니다. -->
+            </div>
+            <div class="controls">
+                <button id="draw-button">번호 추천</button>
+                <div class="simulation-controls">
+                    <input type="number" id="draw-count" value="1" min="1" max="10">
+                    <span>세트</span>
+                </div>
+                <div class="simulation-controls">
+                    <input type="number" id="simulation-count" value="1000" min="1">
+                    <button id="simulate-button">시뮬레이션</button>
+                </div>
+            </div>
+            <!-- 시뮬레이션 결과 표시 영역 -->
+            <div id="simulation-results-display" style="display: none;">
+                <h3 class="simulation-result-title">시뮬레이션 최다 출현 번호 (상위 6개)</h3>
+                <div id="top-6-numbers" class="top-numbers-display"></div>
+                <h3 class="simulation-result-title">상위 15개 번호 조합 추천</h3>
+                <div id="recommended-combinations"></div>
+            </div>
+        </main>
+
+        <section class="card">
+            <h2>당첨 번호 설정</h2>
+            <form id="winning-number-form" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="winning-round">회차</label>
+                    <input type="number" id="winning-round" placeholder="회차 입력" required min="1">
+                </div>
+                <div class="form-group">
+                    <label>당첨 번호 (6개)</label>
+                    <div id="winning-number-inputs">
+                        <input type="number" class="winning-lotto-number main" min="1" max="45" required>
+                        <input type="number" class="winning-lotto-number main" min="1" max="45" required>
+                        <input type="number" class="winning-lotto-number main" min="1" max="45" required>
+                        <input type="number" class="winning-lotto-number main" min="1" max="45" required>
+                        <input type="number" class="winning-lotto-number main" min="1" max="45" required>
+                        <input type="number" class="winning-lotto-number main" min="1" max="45" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="winning-bonus-number">보너스 번호 (1개)</label>
+                    <input type="number" id="winning-bonus-number" class="winning-lotto-number bonus" min="1" max="45" required>
+                </div>
+                <button type="button" id="check-all-button">전체 결과 확인</button>
+            </form>
+        </section>
+
+
+        <section id="recent-results-section" class="card">
+            <div class="history-header">
+                <h2>추첨 및 당첨 기록</h2>
+                <button id="clear-history-button">기록 삭제</button>
+            </div>
+            <ul id="recent-results-list">
+                <!-- 로컬스토리지에 저장된 결과가 여기에 표시됩니다. -->
+            </ul>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // 서비스 워커 등록
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('서비스 워커가 성공적으로 등록되었습니다. 범위:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('서비스 워커 등록에 실패했습니다:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 </html>
